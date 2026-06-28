@@ -22,9 +22,14 @@ def central_difference(f: Any, *vals: Any, arg: int = 0, epsilon: float = 1e-6) 
     Returns:
         An approximation of $f'_i(x_0, \ldots, x_{n-1})$
     """
-    # TODO: Implement for Task 1.1.
-    raise NotImplementedError("Need to implement for Task 1.1")
-
+    # Task 1.1.
+    plus_vals = list(vals)
+    plus_vals[arg] += epsilon
+    f_plus_value = f(*plus_vals)
+    minus_vals = list(vals)
+    minus_vals[arg] -= epsilon
+    f_minus_value = f(*minus_vals)
+    return (f_plus_value - f_minus_value) / (2 * epsilon)
 
 variable_count = 1
 
